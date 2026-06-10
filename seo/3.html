@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Migrate from Heroku to Railway—Complete Step-by-Step Guide 2026 — TierWatch</title>
+<meta name="description" content="If you are still on Heroku in 2026, you have probably been putting off this migration for a while. Maybe you held on after the free tier dis">
+<meta property="og:type" content="article"><meta property="og:title" content="Migrate from Heroku to Railway—Complete Step-by-Step Guide 2026 — TierWatch">
+<style>
+:root{--ink:#0d1b2a;--bg:#f5f8fb;--card:#fff;--teal:#0b7d73;--muted:#5a6b7b;--line:#e3eaf1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",system-ui,sans-serif;color:var(--ink);
+background:var(--bg);line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:24px 20px 60px}
+.back{display:inline-block;color:var(--teal);text-decoration:none;font-size:.9rem;margin-bottom:20px}
+h1{font-size:clamp(1.5rem,1.2rem+2vw,2rem);line-height:1.25;letter-spacing:-.02em;margin-bottom:16px}
+.intro{font-size:1.08rem;color:#26323f;margin-bottom:8px}
+h2{font-size:1.15rem;margin:26px 0 6px;letter-spacing:-.01em}
+p{margin-bottom:6px;color:#2c3a47}
+.takeaway{background:#e3f4f1;border-left:3px solid var(--teal);border-radius:10px;
+padding:16px 18px;margin:28px 0;font-weight:600}
+.cta{display:block;text-align:center;background:linear-gradient(135deg,#0e9488,#0b7d73);
+color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:12px;margin:24px 0}
+.disc{background:#fff8ec;border:1px solid #f4e3c1;color:#7a5c1e;border-radius:10px;
+padding:12px 14px;font-size:.82rem;line-height:1.6;margin-top:24px}
+footer{color:#8a98a6;font-size:.78rem;margin-top:20px;text-align:center}
+</style></head><body><div class="wrap">
+<a class="back" href="../index.html">← Back to TierWatch</a>
+<h1>Migrate from Heroku to Railway—Complete Step-by-Step Guide 2026</h1>
+<p class="intro">If you are still on Heroku in 2026, you have probably been putting off this migration for a while. Maybe you held on after the free tier disappeared, maybe you are still paying more than you want to, or maybe you just inherited someone else's app and it lives on Heroku. Whatever the reason, Railway has become one of the most-recommended landing spots, and this guide is the honest walkthrough I wish I had found the first time I did this migration.</p>
+<h2>Understand What Railway Actually Is</h2><p>Railway is not a one-for-one Heroku clone, so do not walk in expecting identical menus. It runs your app from a Dockerfile or a detected buildpack, bills by actual resource usage rather than dyno hours, and gives you a project-based workspace where your app, database, and any background workers live together. The mental model is slightly different but it clicks fast once you deploy your first thing.</p><h2>Take Stock Before You Touch Anything</h2><p>Open your Heroku dashboard and write down every config var, every add-on you are using, and whether your app has a Procfile or relies on a detected buildpack. The most common migration headache is people who forgot they had a Heroku Postgres add-on with weeks of live data in it. Do not start moving code until you have a full picture of what is actually running.</p><h2>Deploy Your App to Railway First</h2><p>Sign up at railway.app, create a new project, and connect your GitHub repo. Railway will usually auto-detect your runtime and build command, but check the generated settings against your Procfile or start script. Copy all your Heroku config vars into Railway's environment variables panel one by one — Railway calls them the same thing, so it is a straight copy. Push a test deploy before you touch your database or DNS.</p><h2>Move Your Database Without Losing Data</h2><p>If you are on Heroku Postgres, provision a Railway Postgres plugin first, then use 「pg_dump」 and 「pg_restore」 to move your data — Railway's docs walk through the exact flags. Do this during a low-traffic window and put your app in maintenance mode on Heroku while you dump, so you are not chasing a moving target. After the restore, update your DATABASE_URL in Railway's environment variables and run a quick sanity check on your data before flipping traffic.</p><h2>Custom Domains and the Bits Nobody Warns You About</h2><p>Railway gives you a generated subdomain instantly, but adding your own domain requires you to add a CNAME record at your DNS provider pointing to Railway's value. Propagation time varies — check with your provider on realistic timelines rather than assuming it will be instant. One genuine gotcha: Railway's free tier has usage limits that can sleep or throttle your app; check their current pricing page for what applies to your plan, as these details change and you want to know before you go live.</p>
+<div class="takeaway">👉 This weekend, deploy a non-production branch of your app to Railway and run through the full checklist — app boots, env vars load, database connects — so that when you do the real cutover, you are repeating a process you have already done once, not figuring it out under pressure.</div>
+<a class="cta" href="../index.html#join">Get the full checklist + early access →</a>
+<div class="disc">⚠️ General reference based on public information — not professional advice. Always verify specifics with official sources or a qualified professional.</div>
+<footer>© TierWatch</footer>
+</div></body></html>

@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MongoDB Atlas Free Tier Cuts—Which Developers Actually Switched To — TierWatch</title>
+<meta name="description" content="If you recently got a notification that MongoDB Atlas is changing its free tier — or you heard through the dev grapevine that the M0 cluster">
+<meta property="og:type" content="article"><meta property="og:title" content="MongoDB Atlas Free Tier Cuts—Which Developers Actually Switched To — TierWatch">
+<style>
+:root{--ink:#0d1b2a;--bg:#f5f8fb;--card:#fff;--teal:#0b7d73;--muted:#5a6b7b;--line:#e3eaf1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",system-ui,sans-serif;color:var(--ink);
+background:var(--bg);line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:24px 20px 60px}
+.back{display:inline-block;color:var(--teal);text-decoration:none;font-size:.9rem;margin-bottom:20px}
+h1{font-size:clamp(1.5rem,1.2rem+2vw,2rem);line-height:1.25;letter-spacing:-.02em;margin-bottom:16px}
+.intro{font-size:1.08rem;color:#26323f;margin-bottom:8px}
+h2{font-size:1.15rem;margin:26px 0 6px;letter-spacing:-.01em}
+p{margin-bottom:6px;color:#2c3a47}
+.takeaway{background:#e3f4f1;border-left:3px solid var(--teal);border-radius:10px;
+padding:16px 18px;margin:28px 0;font-weight:600}
+.cta{display:block;text-align:center;background:linear-gradient(135deg,#0e9488,#0b7d73);
+color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:12px;margin:24px 0}
+.disc{background:#fff8ec;border:1px solid #f4e3c1;color:#7a5c1e;border-radius:10px;
+padding:12px 14px;font-size:.82rem;line-height:1.6;margin-top:24px}
+footer{color:#8a98a6;font-size:.78rem;margin-top:20px;text-align:center}
+</style></head><body><div class="wrap">
+<a class="back" href="../index.html">← Back to TierWatch</a>
+<h1>MongoDB Atlas Free Tier Cuts—Which Developers Actually Switched To</h1>
+<p class="intro">If you recently got a notification that MongoDB Atlas is changing its free tier — or you heard through the dev grapevine that the M0 cluster is no longer what it used to be — you are probably sitting there wondering whether to scramble for an alternative or just quietly pay up. This piece is for the developers who actually went through that decision, not the ones writing sponsored comparison posts.</p>
+<h2>What Actually Changed</h2><p>MongoDB periodically adjusts what the free tier includes — storage caps, connection limits, and feature availability have all shifted over time. The specific current limits are worth checking directly on the Atlas pricing page rather than trusting any screenshot you find online, because these details change and a lot of articles are quietly out of date. What developers generally noticed: the free tier feels tighter for anything beyond a toy project, and the jump to a paid cluster is not trivial for indie builders watching costs.</p><h2>Who Switched to Supabase</h2><p>Supabase came up constantly in developer forums as the go-to move, especially for anyone who did not have a strong reason to stay with document storage. If your data is basically relational anyway — users, orders, simple records — Postgres under the hood with a generous free tier made a lot of sense. The tradeoff is that if you were relying on MongoDB's flexible schema as a genuine feature rather than just convenience, the migration is not trivial.</p><h2>Who Went Self-Hosted or VPS</h2><p>A solid chunk of developers — particularly those already running a VPS — just spun up their own MongoDB instance or switched to something like Turso or managed Postgres on Fly.io or Railway. Self-hosting MongoDB is not difficult if you have a server, and for a side project the operational overhead is low. The downside is that backups and maintenance become your problem, which matters a lot more once you are actually in production with real users.</p><h2>Who Stayed and Why</h2><p>Some developers just paid. If you are already deep into Atlas Search, App Services, or your team is fluent in the tooling, switching costs are real. Others stayed because their codebase uses Mongoose patterns that are genuinely annoying to unpick. Paying a modest amount per month for a small paid cluster is not a big deal once you have any revenue at all — the calculus changes fast once you are past the 「is this project even real」 stage.</p><h2>Honest Take on the Landscape</h2><p>There is no universally 「better」 option. Supabase is excellent but it is Postgres, not Mongo — that is a real difference depending on your data shape. Firebase is still there if you want to stay in the document world with Google infrastructure. PlanetScale changed its own free tier situation, so verify before you commit. Neon is worth a look for serverless Postgres. Check current pricing for all of these directly from the source — the landscape moves fast and any specific numbers you read anywhere, including here, should be confirmed before you build on them.</p>
+<div class="takeaway">👉 Before migrating anything, spend 20 minutes mapping what you actually use from Atlas — if it is just basic CRUD with no Atlas-specific features, pick one alternative, spin up a free instance today, and run your app against it for a week before committing to the switch.</div>
+<a class="cta" href="../index.html#join">Get the full checklist + early access →</a>
+<div class="disc">⚠️ General reference based on public information — not professional advice. Always verify specifics with official sources or a qualified professional.</div>
+<footer>© TierWatch</footer>
+</div></body></html>

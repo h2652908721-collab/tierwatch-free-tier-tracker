@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Developer Tool Tracker—Monitor 20+ Platforms for Pricing Changes — TierWatch</title>
+<meta name="description" content="If you have ever woken up to find that a tool you rely on every day quietly changed its free tier overnight, you know that sinking feeling. ">
+<meta property="og:type" content="article"><meta property="og:title" content="Free Developer Tool Tracker—Monitor 20+ Platforms for Pricing Changes — TierWatch">
+<style>
+:root{--ink:#0d1b2a;--bg:#f5f8fb;--card:#fff;--teal:#0b7d73;--muted:#5a6b7b;--line:#e3eaf1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",system-ui,sans-serif;color:var(--ink);
+background:var(--bg);line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:24px 20px 60px}
+.back{display:inline-block;color:var(--teal);text-decoration:none;font-size:.9rem;margin-bottom:20px}
+h1{font-size:clamp(1.5rem,1.2rem+2vw,2rem);line-height:1.25;letter-spacing:-.02em;margin-bottom:16px}
+.intro{font-size:1.08rem;color:#26323f;margin-bottom:8px}
+h2{font-size:1.15rem;margin:26px 0 6px;letter-spacing:-.01em}
+p{margin-bottom:6px;color:#2c3a47}
+.takeaway{background:#e3f4f1;border-left:3px solid var(--teal);border-radius:10px;
+padding:16px 18px;margin:28px 0;font-weight:600}
+.cta{display:block;text-align:center;background:linear-gradient(135deg,#0e9488,#0b7d73);
+color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:12px;margin:24px 0}
+.disc{background:#fff8ec;border:1px solid #f4e3c1;color:#7a5c1e;border-radius:10px;
+padding:12px 14px;font-size:.82rem;line-height:1.6;margin-top:24px}
+footer{color:#8a98a6;font-size:.78rem;margin-top:20px;text-align:center}
+</style></head><body><div class="wrap">
+<a class="back" href="../index.html">← Back to TierWatch</a>
+<h1>Free Developer Tool Tracker—Monitor 20+ Platforms for Pricing Changes</h1>
+<p class="intro">If you have ever woken up to find that a tool you rely on every day quietly changed its free tier overnight, you know that sinking feeling. One month it is free, the next you are staring at a billing page you never expected. With 20-plus developer platforms all running their own pricing experiments at the same time, keeping track manually is a full-time job nobody signed up for. This piece is a practical rundown of how to set up a lightweight, free tracker so you stop getting blindsided.</p>
+<h2>Why Pricing Shifts Happen So Often</h2><p>Most developer platforms raised massive rounds of venture funding and offered generous free tiers to grow their user base. Now that the funding environment has tightened, many are quietly narrowing those tiers or adding usage caps. It is not malicious, it is just business, but the timing is rarely announced loudly. The platforms that tend to move first are the ones with high infrastructure costs per user, so anything involving compute, storage, or outbound bandwidth is worth watching closely.</p><h2>The Core Monitoring Stack (All Free)</h2><p>The simplest setup combines three tools: a GitHub Action on a schedule to scrape pricing pages, a free Changedetection.io instance (self-hosted on a spare machine or a free-tier VPS) to diff the HTML, and a free Telegram bot to push alerts to your phone. None of these require a credit card to start. The GitHub Action handles the cron schedule, Changedetection.io does the heavy lifting on detecting meaningful text changes, and Telegram delivers the nudge before you find out the hard way.</p><h2>Which 20-Plus Platforms Are Worth Tracking</h2><p>The short list that has burned developers most often includes Vercel, Netlify, Railway, Render, Supabase, PlanetScale, Neon, Fly.io, Upstash, Cloudflare Workers, MongoDB Atlas, AWS free tier limits, Google Cloud free tier, GitHub Actions minutes, GitLab CI, Heroku (yes, still worth watching for any revival), Turso, Xata, Appwrite Cloud, and a handful of AI API providers whose free quotas change with every product launch. Add any platform you are currently using and remove ones you are not, the point is to make the list 「yours」 not exhaustive.</p><h2>Setting Alert Thresholds Without Noise</h2><p>The biggest mistake people make is tracking every word on a pricing page, which floods you with alerts every time a company fixes a typo. Instead, tell your tool to only flag changes in sections that contain words like 「free」, 「limit」, 「included」, or specific unit words like 「GB」, 「requests」, or 「minutes」. This cuts false positives by roughly 80 percent in practice. When a real alert fires, open the diff immediately and screenshot it alongside the original, because pricing pages sometimes revert or get edited again within hours.</p><h2>What To Do When an Alert Fires</h2><p>First, verify the change is real and not a temporary A/B test by checking it from a different browser in incognito mode. Second, check community forums like Hacker News, Reddit, or the platform's own Discord, because other users will often have context on whether this is a soft rollout or a firm cutover date. Third, if the change affects a production workload, give yourself a calendar reminder to migrate or upgrade before any grace period ends. Specific grace periods and cutover dates vary by platform and announcement, so treat the official changelog or support channel as the source of truth.</p>
+<div class="takeaway">👉 Spend one afternoon this week setting up Changedetection.io on any free host, paste in your 20 most-used platform pricing URLs, and wire it to a Telegram bot: future you will thank present you the next time a free tier quietly disappears.</div>
+<a class="cta" href="../index.html#join">Get the full checklist + early access →</a>
+<div class="disc">⚠️ General reference based on public information — not professional advice. Always verify specifics with official sources or a qualified professional.</div>
+<footer>© TierWatch</footer>
+</div></body></html>

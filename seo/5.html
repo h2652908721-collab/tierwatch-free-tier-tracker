@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supabase Free Tier Quotas Explained—Realistic Alternatives for 2026 — TierWatch</title>
+<meta name="description" content="You picked Supabase for your side project because the free tier sounded generous — and it is, until it isn't. Maybe your project just got pa">
+<meta property="og:type" content="article"><meta property="og:title" content="Supabase Free Tier Quotas Explained—Realistic Alternatives for 2026 — TierWatch">
+<style>
+:root{--ink:#0d1b2a;--bg:#f5f8fb;--card:#fff;--teal:#0b7d73;--muted:#5a6b7b;--line:#e3eaf1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",system-ui,sans-serif;color:var(--ink);
+background:var(--bg);line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:24px 20px 60px}
+.back{display:inline-block;color:var(--teal);text-decoration:none;font-size:.9rem;margin-bottom:20px}
+h1{font-size:clamp(1.5rem,1.2rem+2vw,2rem);line-height:1.25;letter-spacing:-.02em;margin-bottom:16px}
+.intro{font-size:1.08rem;color:#26323f;margin-bottom:8px}
+h2{font-size:1.15rem;margin:26px 0 6px;letter-spacing:-.01em}
+p{margin-bottom:6px;color:#2c3a47}
+.takeaway{background:#e3f4f1;border-left:3px solid var(--teal);border-radius:10px;
+padding:16px 18px;margin:28px 0;font-weight:600}
+.cta{display:block;text-align:center;background:linear-gradient(135deg,#0e9488,#0b7d73);
+color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:12px;margin:24px 0}
+.disc{background:#fff8ec;border:1px solid #f4e3c1;color:#7a5c1e;border-radius:10px;
+padding:12px 14px;font-size:.82rem;line-height:1.6;margin-top:24px}
+footer{color:#8a98a6;font-size:.78rem;margin-top:20px;text-align:center}
+</style></head><body><div class="wrap">
+<a class="back" href="../index.html">← Back to TierWatch</a>
+<h1>Supabase Free Tier Quotas Explained—Realistic Alternatives for 2026</h1>
+<p class="intro">You picked Supabase for your side project because the free tier sounded generous — and it is, until it isn't. Maybe your project just got paused out of nowhere, or you hit a wall trying to scale past the free limits, or you're simply trying to figure out whether you can actually ship something real without paying yet. This article is a plain-English walkthrough of what the free tier actually gives you, where the real traps are, and what your options look like in 2026 when you outgrow it.</p>
+<h2>What the Free Tier Actually Covers</h2><p>Supabase free tier gives you a hosted Postgres database, Auth, Storage, Edge Functions, and Realtime — all bundled. The specific limits on rows, bandwidth, storage size, and function invocations do shift over time, so always check the official Supabase pricing page for current numbers rather than trusting any screenshot you saw in a YouTube tutorial from 18 months ago. The short version: it's enough to build and demo something real, but it's not designed for a production app with steady traffic.</p><h2>The Inactivity Pause Trap</h2><p>This is the one that catches everyone. Free-tier projects get automatically paused after a period of inactivity — the exact duration is set by Supabase and can change, so treat any specific number you read online as 「possibly stale」. When a project is paused, your app just stops working until you manually wake it up. If you're building something for a client or running a demo, this will embarrass you at the worst possible moment. Set a simple cron job or uptime ping to keep the project active, or just accept that free tier is for development only.</p><h2>Where People Actually Hit the Limits</h2><p>Database size and egress bandwidth are the two limits that sneak up on people. A read-heavy app with decent traffic can burn through free egress faster than you expect. Auth is generous on free tier for most small projects. Storage starts to matter if you're letting users upload files. Edge Functions have an invocation cap that's fine for light use but will bite you if you're doing anything with webhooks at scale. When in doubt, instrument your usage early — Supabase's dashboard shows you where you're burning quota.</p><h2>Realistic Alternatives Worth Knowing</h2><p>If you need something that won't pause on you, 「Neon」 has a free Postgres tier with a different sleep/wake model that some developers find less aggressive. 「Railway」 and 「Render」 offer small paid tiers at low cost if you just want predictability. For pure Postgres hosting, 「Aiven」 and 「ElephantSQL」 have free plans with their own trade-offs. If you're already on Vercel, their Postgres product integrates cleanly. None of these are universally better — it depends on whether you need the full Supabase stack (Auth, Storage, Realtime) or just a database.</p><h2>When to Just Pay for the Pro Plan</h2><p>The Supabase Pro plan removes the inactivity pause and bumps every limit meaningfully. If you have a real user base — even a small one — the monthly cost is usually worth it just for the peace of mind. The math changes fast once you factor in your time spent worrying about pauses and quota alerts. Check the current Pro pricing on the official site before deciding; they've adjusted it as the product has matured and what you read here may already be out of date.</p>
+<div class="takeaway">👉 Before you build anything user-facing on Supabase free tier, set up a free uptime monitor to ping your project every few days — it takes five minutes and saves you the humiliation of a paused database during a demo.</div>
+<a class="cta" href="../index.html#join">Get the full checklist + early access →</a>
+<div class="disc">⚠️ General reference based on public information — not professional advice. Always verify specifics with official sources or a qualified professional.</div>
+<footer>© TierWatch</footer>
+</div></body></html>
